@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.vercel
+
+# Secrets and settings of this computer: never commit any .env file
+.env
+.env.*
+
+next-env.d.ts
+*.tsbuildinfo
+*.log

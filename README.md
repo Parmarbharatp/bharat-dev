@@ -2,6 +2,8 @@
 
 My portfolio website: who I am, the products I have built, and how they work inside.
 
+**Live at [bparmar.vercel.app](https://bparmar.vercel.app)**
+
 ![First screen of the portfolio](docs/preview.webp)
 
 ## What is on the site
@@ -49,7 +51,10 @@ Then open http://localhost:3000.
 | `npm run lint` | Checks the code style |
 | `npm run typecheck` | Checks the types |
 
-One setting is optional. Set `NEXT_PUBLIC_SITE_URL` to the public address of the site when you deploy it. Link previews and the sitemap use it.
+Two settings are optional, and belong where the site is deployed:
+
+- `NEXT_PUBLIC_SITE_URL`: the public address. Link previews and the sitemap use it.
+- `GOOGLE_SITE_VERIFICATION`: the code from Google Search Console.
 
 ## Where things are
 

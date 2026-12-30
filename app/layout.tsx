@@ -12,27 +12,45 @@ const rupee = localFont({ src: "./fonts/geist-rupee.woff2", weight: "100 900", v
 const rupeeMono = localFont({ src: "./fonts/geist-mono-rupee.woff2", weight: "100 900", variable: "--rupee-mono", display: "swap", preload: false, adjustFontFallback: false });
 const geistMono = localFont({ src: "./fonts/geist-mono.woff2", weight: "100 900", variable: "--geist-mono", display: "swap", preload: false, adjustFontFallback: false });
 
-const description = "Full stack developer in Ahmedabad. I build live products with Next.js, React, Node.js, PostgreSQL and MongoDB, including SeaNeB Jobs and MyAhmedabad.";
+const title = `${profile.name} | ${profile.role} in Ahmedabad`;
+const description = "Bharat Parmar is a full stack developer in Ahmedabad, India. He builds live web products with React, Next.js, Node.js, TypeScript and PostgreSQL. See his work and resume.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${profile.name}, ${profile.role}`, template: `%s | ${profile.name}` },
+  title: { default: title, template: `%s | ${profile.name}` },
   description,
-  openGraph: { type: "website", siteName: profile.name, locale: "en_IN", title: `${profile.name}, ${profile.role}`, description },
-  twitter: { card: "summary_large_image" },
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  openGraph: { type: "website", siteName: profile.name, locale: "en_IN", title, description },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // The code from Google Search Console, set where the site is deployed.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: "#080d1a", colorScheme: "light" };
 
-const person = {
+// Tells search engines that this site is about one person, and which profiles are theirs.
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  url: siteUrl,
-  email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
-  sameAs: [profile.linkedin, profile.github],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      jobTitle: profile.role,
+      description,
+      url: siteUrl,
+      image: `${siteUrl}/images/bharat-parmar.png`,
+      email: `mailto:${profile.email}`,
+      address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
+      worksFor: { "@type": "Organization", name: "Seaneb Technologies" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Birla Vishwakarma Mahavidyalaya" },
+      knowsAbout: ["Full stack development", "React.js", "Next.js", "Node.js", "TypeScript", "JavaScript", "PostgreSQL", "MongoDB", "CI/CD"],
+      sameAs: [profile.linkedin, profile.github],
+    },
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: profile.name, inLanguage: "en", publisher: { "@id": `${siteUrl}/#person` } },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -45,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <Motion />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </body>
     </html>
   );

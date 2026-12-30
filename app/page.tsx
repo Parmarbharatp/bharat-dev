@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Facts } from "@/components/facts";
 import { Layers } from "@/components/layers";
@@ -5,6 +6,8 @@ import { Scene } from "@/components/scene";
 import { WorkCard } from "@/components/work-card";
 import { jobs, profile, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

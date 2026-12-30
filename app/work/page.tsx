@@ -4,7 +4,7 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies: SeaNeB Jobs, MyAhmedabad, SeaNeB Central and FinWise.",
+  description: "Case studies by full stack developer Bharat Parmar: SeaNeB Jobs, MyAhmedabad, SeaNeB Central and FinWise.",
   alternates: { canonical: "/work" },
 };
 
